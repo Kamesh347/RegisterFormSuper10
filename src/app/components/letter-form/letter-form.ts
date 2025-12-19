@@ -1,0 +1,83 @@
+
+
+
+import { Component, OnInit } from '@angular/core';
+import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
+import { HttpClient, HttpClientModule } from '@angular/common/http';
+import { CommonModule } from '@angular/common';
+import { ApiService } from '../../services/apiService';
+import { Router, RouterModule } from '@angular/router';
+
+
+@Component({
+  selector: 'app-letter-form',
+  
+  imports: [CommonModule, ReactiveFormsModule, HttpClientModule, RouterModule],
+  templateUrl: './letter-form.html',
+  styleUrl: './letter-form.css',
+})
+export class LetterForm implements OnInit {
+
+  letterForm!: FormGroup;
+
+  constructor(private fb: FormBuilder, private http: HttpClient, private apiService: ApiService, private router:Router) {}
+
+  ngOnInit(): void {
+    this.letterForm = this.fb.group({
+      senderName: ['', Validators.required],
+      senderAddress: ['', Validators.required],
+      senderCity: ['', Validators.required],
+      senderState: ['', Validators.required],
+      senderZip: ['', Validators.required],
+      senderDate: ['', Validators.required],
+      senderEmail:['', Validators.required, Validators.email],
+      subject: ['', Validators.required],
+      receiverName: ['', Validators.required],
+      paragraph: ['', Validators.required],
+
+      senderDesignation: ['', Validators.required],
+      senderContactNumber: ['', Validators.required],
+    });
+  }
+
+  // onSubmit(): void {
+  //   console.log(" Check letterForm value:", this.letterForm.value);
+  //   if (this.letterForm.invalid) return;
+
+  //   this.apiService.post('letter', this.letterForm.value)
+  //     .subscribe({
+  //       next: () => {
+  //         alert('Letter submitted successfully');
+  //         this.letterForm.reset();
+  //       },
+  //       error: () => {
+  //         // alert('Failed to submit letter');
+  //         console.log(" Failed to submit letter");
+  //       }
+  //     });
+  // }
+
+   onSubmit() {
+    if (this.letterForm.invalid) return;
+
+    this.apiService.post('letter', this.letterForm.value).subscribe({
+      next: (res) => {
+        // res.id comes from backend
+        // this.router.navigate(['/letter', res.id]);
+      },
+      error: () => alert('Failed to submit letter')
+    });
+  }
+
+  // navdashboard(){
+  //   console.log(" Navigating to dashboard 1");
+  //   this.router.navigate(['/form']);
+  // }
+  navdashboard() {
+  console.log('clicked');
+  setTimeout(() => {
+    this.router.navigate(['/form']);
+  }, 0);
+}
+
+}

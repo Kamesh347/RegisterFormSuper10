@@ -1,0 +1,44 @@
+<p>letter-template works!</p>
+<div *ngIf="letter" class="max-w-3xl mx-auto bg-white p-8 border font-serif">
+
+  <h2 class="text-center font-bold text-lg mb-6">Formal Letter Format</h2>
+
+  <p>
+    {{ letter.senderName }}<br>
+    {{ letter.senderAddress }}<br>
+    {{ letter.senderCity }}, {{ letter.senderState }} - {{ letter.senderZip }}<br>
+    {{ letter.senderDate | date }}
+  </p>
+
+  <br>
+
+  <p>{{ letter.receiverName }}</p>
+
+  <br>
+
+  <p><strong>Subject:</strong> {{ letter.subject }}</p>
+
+  <br>
+
+  <p>Dear Sir/Madam,</p>
+
+  <br>
+
+  <p>{{ letter.paragraph }}</p>
+
+  <br>
+
+  <p>
+    Thanking you,<br><br>
+    Yours sincerely,<br>
+    <strong>{{ letter.senderName }}</strong><br>
+    {{ letter.senderDesignation }}<br>
+    {{ letter.senderContactNumber }}
+  </p>
+
+  <button
+    (click)="download()"
+    class="mt-6 bg-blue-600 text-white px-4 py-2 rounded">
+    Download Letter
+  </button>
+</div>
