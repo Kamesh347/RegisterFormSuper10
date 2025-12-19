@@ -1,3 +1,22 @@
 /* You can add global styles to this file, and also import other style files */
 
 @import "tailwindcss";
+/* 
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+@layer components {
+    .letter-input {
+        @apply w-full bg-transparent border-b border-slate-300 focus:outline-none focus:border-slate-600 py-1 text-base;
+    }
+
+    .letter-inline-input {
+        @apply bg-transparent border-b border-slate-300 focus:outline-none focus:border-slate-600 px-1 inline-block w-32;
+    }
+
+    .letter-textarea {
+        @apply w-full bg-transparent border-b border-slate-300 focus:outline-none focus:border-slate-600 resize-none text-base leading-relaxed;
+    }
+} */
