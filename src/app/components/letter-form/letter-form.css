@@ -1,0 +1,69 @@
+/* .letter-input {
+  @apply w-full bg-transparent border-b border-slate-300
+         focus:outline-none focus:border-slate-600
+         py-1 text-base;
+}
+
+.letter-inline-input {
+  @apply bg-transparent border-b border-slate-300
+         focus:outline-none focus:border-slate-600
+         px-1 inline-block w-32;
+}
+
+.letter-textarea {
+  @apply w-full bg-transparent border-b border-slate-300
+         focus:outline-none focus:border-slate-600
+         resize-none text-base leading-relaxed;
+} */
+.letter-input {
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid #cbd5e1;
+    padding: 4px 2px;
+    font-size: 16px;
+    font-family: inherit;
+}
+
+.letter-input:focus {
+    outline: none;
+    border-bottom-color: #475569;
+}
+
+.letter-inline-input {
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid #cbd5e1;
+    width: 120px;
+    padding: 2px;
+    font-size: 16px;
+}
+
+.letter-inline-input:focus {
+    outline: none;
+    border-bottom-color: #475569;
+}
+
+.letter-textarea {
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid #cbd5e1;
+    resize: none;
+    font-size: 16px;
+    line-height: 1.6;
+    padding: 4px 2px;
+}
+
+.letter-textarea:focus {
+    outline: none;
+    border-bottom-color: #475569;
+}
+
+.date-input {
+    width: auto;
+}
+
+.invalid {
+    border-bottom-color: #ef4444 !important;
+}

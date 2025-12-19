@@ -1,101 +1,150 @@
-<div class="min-h-screen bg-slate-50 flex items-center justify-center px-4">
-    <form [formGroup]="letterForm" (ngSubmit)="onSubmit()"
-        class="w-full max-w-lg bg-white rounded-xl shadow-lg p-6 space-y-5">
-        <!-- Header -->
-        <h2 class="text-2xl font-semibold text-center text-slate-800">
-            Formal Letter Form
-        </h2>
+<div class="min-h-screen bg-slate-100 flex justify-center py-10">
 
-        <!-- Sender Name -->
-        <div>
-            <label class="block text-slate-600 font-medium mb-1">Sender Name</label>
-            <input type="text" formControlName="senderName" placeholder="John Doe" class="w-full rounded-lg border border-slate-300 px-3 py-2
-               text-slate-800 placeholder-slate-400
-               focus:ring-2 focus:ring-blue-500 focus:border-blue-500
-               transition-all duration-200" />
-            <p *ngIf="letterForm.get('senderName')?.touched && letterForm.get('senderName')?.invalid"
-                class="text-red-500 text-sm mt-1">
-                Sender name is required
-            </p>
+    <form [formGroup]="letterForm" (ngSubmit)="onSubmit()" class="bg-white w-[210mm] min-h-[297mm]
+           px-[30mm] py-[35mm]
+           font-serif text-slate-800 shadow-xl">
+
+        <!-- Title -->
+        <div class="text-center mb-8">
+            <h1 class="text-xl font-semibold tracking-wide">
+                Bank Loan Application Letter
+            </h1>
         </div>
 
-        <!-- Sender Address -->
-        <div>
-            <label class="block text-slate-600 font-medium mb-1">Sender Address</label>
-            <input type="text" formControlName="senderAddress" placeholder="Street address" class="w-full rounded-lg border border-slate-300 px-3 py-2
-               text-slate-800 placeholder-slate-400
-               focus:ring-2 focus:ring-blue-500 focus:border-blue-500
-               transition-all duration-200" />
-        </div>
+        <!-- Sender -->
+        <div class="space-y-1">
+            <div>
+                <span class="text-red-500">*</span>
+                <input formControlName="senderName" placeholder="Your Full Name"
+                    class="letter-input font-semibold w-2/3" [ngClass]="{ 'invalid': isInvalid('senderName') }" />
+            </div>
 
-        <!-- City / State / Zip -->
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <input class="rounded-lg border border-slate-300 px-3 py-2 text-slate-800
-               placeholder-slate-400 focus:ring-2 focus:ring-blue-500
-               transition-all" placeholder="City" formControlName="senderCity" />
-            <input class="rounded-lg border border-slate-300 px-3 py-2 text-slate-800
-               placeholder-slate-400 focus:ring-2 focus:ring-blue-500
-               transition-all" placeholder="State" formControlName="senderState" />
-            <input class="rounded-lg border border-slate-300 px-3 py-2 text-slate-800
-               placeholder-slate-400 focus:ring-2 focus:ring-blue-500
-               transition-all" placeholder="PIN Code" formControlName="senderZip" />
-        </div>
+            <div>
+                <span class="text-red-500">*</span>
+                <input formControlName="senderAddress" placeholder="Street Address" class="letter-input w-3/4"
+                    [ngClass]="{ 'invalid': isInvalid('senderAddress') }" />
+            </div>
 
-        <!-- Email -->
-        <div>
-            <label class="block text-slate-600 font-medium mb-1">Email</label>
-            <input type="email" formControlName="senderEmail" placeholder="example@email.com" class="w-full rounded-lg border border-slate-300 px-3 py-2
-               text-slate-800 placeholder-slate-400
-               focus:ring-2 focus:ring-blue-500 focus:border-blue-500
-               transition-all duration-200" />
-            <p *ngIf="letterForm.get('senderEmail')?.touched && letterForm.get('senderEmail')?.invalid"
-                class="text-red-500 text-sm mt-1">
-                Enter a valid email
-            </p>
+            <div class="flex gap-4">
+                <input formControlName="senderCity" placeholder="City" class="letter-input w-1/4"
+                    [ngClass]="{ 'invalid': isInvalid('senderCity') }" />
+
+                <input formControlName="senderState" placeholder="State" class="letter-input w-1/4"
+                    [ngClass]="{ 'invalid': isInvalid('senderState') }" />
+
+                <input formControlName="senderZip" placeholder="PIN Code" class="letter-input w-1/4"
+                    [ngClass]="{ 'invalid': isInvalid('senderZip') }" />
+            </div>
+
+            <div>
+                <span class="text-red-500">*</span>
+                <input type="email" formControlName="senderEmail" placeholder="Email Address" class="letter-input w-2/3"
+                    [ngClass]="{ 'invalid': isInvalid('senderEmail') }" />
+            </div>
         </div>
 
         <!-- Date -->
-        <div>
-            <label class="block text-slate-600 font-medium mb-1">Date</label>
-            <input type="date" formControlName="senderDate" class="w-full rounded-lg border border-slate-300 px-3 py-2
-               text-slate-800 focus:ring-2 focus:ring-blue-500
-               transition-all duration-200" />
+        <div class="mt-6 float-right">
+            <span class="text-red-500">*</span>
+            <input type="date" formControlName="senderDate" class="letter-input w-48"
+                [ngClass]="{ 'invalid': isInvalid('senderDate') }" />
+        </div>
+
+        <!-- Receiver Bank -->
+        <!-- <div class="mt-6 space-y-1">
+            <span class="text-red-500">*</span>
+            <input formControlName="receiverName" placeholder="The Branch Manager"
+                class="letter-input font-semibold w-2/3" [ngClass]="{ 'invalid': isInvalid('receiverName') }" />
+
+            <span class="text-red-500">*</span>
+            <input formControlName="bankName" placeholder="Bank Name" class="letter-input w-3/4"
+                [ngClass]="{ 'invalid': isInvalid('bankName') }" />
+
+            <span class="text-red-500">*</span>
+            <input formControlName="branchAddress" placeholder="Branch Address" class="letter-input w-3/4"
+                [ngClass]="{ 'invalid': isInvalid('branchAddress') }" />
+        </div> -->
+
+        <!-- Receiver -->
+        <div class="mt-6 space-y-1">
+
+            <span class="text-red-500">*</span>
+            <input formControlName="receiverName" placeholder="Recipient Name" class="letter-input font-semibold w-2/3"
+                [ngClass]="{ 'invalid': isInvalid('receiverName') }" />
+
+            <span class="text-red-500">*</span>
+            <input formControlName="receiverDesignation" placeholder="Designation" class="letter-input w-1/2"
+                [ngClass]="{ 'invalid': isInvalid('receiverDesignation') }" />
+
+            <span class="text-red-500">*</span>
+            <input formControlName="organizationName" placeholder="Organization Name" class="letter-input w-3/4"
+                [ngClass]="{ 'invalid': isInvalid('organizationName') }" />
+
+            <span class="text-red-500">*</span>
+            <input formControlName="organizationAddress" placeholder="Organization Address" class="letter-input w-3/4"
+                [ngClass]="{ 'invalid': isInvalid('organizationAddress') }" />
+
         </div>
 
         <!-- Subject -->
-        <div>
-            <label class="block text-slate-600 font-medium mb-1">Subject</label>
-            <input type="text" formControlName="subject" placeholder="Letter subject" class="w-full rounded-lg border border-slate-300 px-3 py-2
-               text-slate-800 placeholder-slate-400
-               focus:ring-2 focus:ring-blue-500
-               transition-all duration-200" />
+        <div class="mt-6">
+            <span class="font-semibold">Subject:</span>
+            <span class="text-red-500">*</span>
+            <input formControlName="subject" placeholder="Application for Bank Loan"
+                class="letter-input w-3/4 font-medium" [ngClass]="{ 'invalid': isInvalid('subject') }" />
         </div>
 
-        <!-- Letter Content -->
-        <div>
-            <label class="block text-slate-600 font-medium mb-1">Letter Content</label>
-            <textarea rows="4" formControlName="paragraph" placeholder="Write your letter here..." class="w-full rounded-lg border border-slate-300 px-3 py-2
-               text-slate-800 placeholder-slate-400
-               focus:ring-2 focus:ring-blue-500
-               transition-all duration-200"></textarea>
+
+        <!-- Salutation -->
+        <div class="mt-4">
+            Dear
+            <input formControlName="salutation" placeholder="Sir / Madam" class="letter-inline-input" />,
         </div>
 
-        <!-- Designation & Contact -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <input class="rounded-lg border border-slate-300 px-3 py-2 text-slate-800
-               placeholder-slate-400 focus:ring-2 focus:ring-blue-500" placeholder="Designation"
-                formControlName="senderDesignation" />
-            <input class="rounded-lg border border-slate-300 px-3 py-2 text-slate-800
-               placeholder-slate-400 focus:ring-2 focus:ring-blue-500" placeholder="Contact Number"
-                formControlName="senderContactNumber" />
+        <!-- Letter Body -->
+        <div class="mt-6">
+            <span class="text-red-500">*</span>
+            <textarea rows="4" formControlName="openingParagraph"
+                placeholder="I am writing this letter to formally apply for a bank loan..." class="letter-textarea"
+                [ngClass]="{ 'invalid': isInvalid('openingParagraph') }"></textarea>
         </div>
 
-        <!-- Submit Button -->
-        <button type="submit" [disabled]="letterForm.invalid" class="w-full bg-blue-600 text-white py-2 rounded-lg font-semibold
-             hover:bg-blue-700 transition-all duration-200
-             disabled:bg-blue-300 disabled:cursor-not-allowed
-             active:scale-[0.98]">
-            Submit Letter
-        </button>
+        <div class="mt-4">
+            <textarea rows="6" formControlName="bodyParagraph"
+                placeholder="The purpose of the loan, amount required, and repayment details..."
+                class="letter-textarea"></textarea>
+        </div>
+
+        <div class="mt-4">
+            <textarea rows="3" formControlName="closingParagraph"
+                placeholder="I kindly request you to consider my application..." class="letter-textarea"></textarea>
+        </div>
+
+        <!-- Closing -->
+        <div class="mt-6 float-left">
+            <select formControlName="signOff" class="letter-input w-48">
+                <option value="Yours sincerely">Yours sincerely</option>
+                <option value="Yours faithfully">Yours faithfully</option>
+            </select>
+        </div>
+
+        <!-- Signature -->
+        <div class="mt-10 space-y-1">
+            <span class="text-red-500">*</span>
+            <input formControlName="senderDesignation" placeholder="Occupation / Designation" class="letter-input w-1/2"
+                [ngClass]="{ 'invalid': isInvalid('senderDesignation') }" />
+
+            <span class="text-red-500">*</span>
+            <input formControlName="senderContactNumber" placeholder="Contact Number" class="letter-input w-1/2"
+                [ngClass]="{ 'invalid': isInvalid('senderContactNumber') }" />
+        </div>
+
+        <!-- Submit -->
+        <div class="mt-10 print:hidden">
+            <button type="submit" class="px-6 py-2 bg-slate-800 text-white hover:bg-slate-900 transition">
+                Submit Letter
+            </button>
+        </div>
+
     </form>
 </div>

@@ -17,26 +17,39 @@ import { Router, RouterModule } from '@angular/router';
   styleUrl: './letter-form.css',
 })
 export class LetterForm implements OnInit {
-
+  submitted = false;
   letterForm!: FormGroup;
 
   constructor(private fb: FormBuilder, private http: HttpClient, private apiService: ApiService, private router:Router) {}
 
   ngOnInit(): void {
     this.letterForm = this.fb.group({
-      senderName: ['', Validators.required],
-      senderAddress: ['', Validators.required],
-      senderCity: ['', Validators.required],
-      senderState: ['', Validators.required],
-      senderZip: ['', Validators.required],
-      senderDate: ['', Validators.required],
-      senderEmail:['', Validators.required, Validators.email],
-      subject: ['', Validators.required],
-      receiverName: ['', Validators.required],
-      paragraph: ['', Validators.required],
+  /* Sender */
+    senderName: ['', Validators.required],
+    senderAddress: ['', Validators.required],
+    senderCity: ['', Validators.required],
+    senderState: ['', Validators.required],
+    senderZip: ['', Validators.required],
+    senderEmail: ['', [Validators.required, Validators.email]],
+    senderDate: ['', Validators.required],
 
-      senderDesignation: ['', Validators.required],
-      senderContactNumber: ['', Validators.required],
+    /* Receiver */
+    receiverName: ['', Validators.required],
+    receiverDesignation: ['', Validators.required],
+    organizationName: ['', Validators.required],
+    organizationAddress: ['', Validators.required],
+
+         /* Letter Content */
+    subject: ['', Validators.required],
+    salutation: ['Sir / Madam', Validators.required],
+    openingParagraph: ['', Validators.required],
+    bodyParagraph: [''],
+    closingParagraph: [''],
+    signOff: ['Yours sincerely', Validators.required],
+
+    /* Signature */
+    senderDesignation: ['', Validators.required],
+    senderContactNumber: ['', Validators.required],
     });
   }
 
@@ -58,6 +71,7 @@ export class LetterForm implements OnInit {
   // }
 
    onSubmit() {
+       this.submitted = true;
     if (this.letterForm.invalid) return;
 
     this.apiService.post('letter', this.letterForm.value).subscribe({
@@ -65,7 +79,7 @@ export class LetterForm implements OnInit {
         // res.id comes from backend
         // this.router.navigate(['/letter', res.id]);
       },
-      error: () => alert('Failed to submit letter')
+      // error: () => alert('Failed to submit letter')
     });
   }
 
@@ -79,5 +93,10 @@ export class LetterForm implements OnInit {
     this.router.navigate(['/form']);
   }, 0);
 }
+
+  isInvalid(controlName: string): boolean {
+    const control = this.letterForm.get(controlName);
+    return !!(control && control.invalid && (control.touched || this.submitted));
+  }
 
 }
